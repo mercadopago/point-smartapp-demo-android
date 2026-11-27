@@ -24,6 +24,14 @@
     <string name="point_smartapp_demo_app_lab_payment_description">Description</string>
     <string name="point_smartapp_demo_app_lab_payment_external_reference">External Reference</string>
     <string name="point_smartapp_demo_app_lab_tax">Tax</string>
+    <string name="point_smartapp_demo_app_show_mlc_options">Show additional MLC options</string>
+    <string name="point_smartapp_demo_app_hide_mlc_options">Hide additional MLC options</string>
+    <string name="point_smartapp_demo_app_show_mlu_options">Show additional MLU options</string>
+    <string name="point_smartapp_demo_app_hide_mlu_options">Hide additional MLU options</string>
+    <string name="point_smartapp_demo_app_payment_option_not_set">Not set</string>
+    <string name="point_smartapp_demo_app_lab_ticket_number">Ticket number</string>
+    <string name="point_smartapp_demo_app_lab_payer_entity_type">Payer entity type</string>
+    <string name="point_smartapp_demo_app_mlu_options_help">Company sellers must provide both fields. Enter a ticket number with 1 to 9 digits and no leading zeros. Individual sellers should leave both fields unset.</string>
     <string name="point_smartapp_demo_app_go_to_payment">Go to payment (Latest)</string>
     <string name="point_smartapp_demo_app_go_to_payment_legacy">Go to payment (Legacy)</string>
     <string name="point_smartapp_demo_app_payment_success">The payment has been successful</string>

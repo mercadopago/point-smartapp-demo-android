@@ -2,6 +2,10 @@
 
 ## Added
 - Add a Refund SDK tab for total and partial refunds with progress and result handling.
+- [619] Add MLU payment fields to the SmartApps demo
+
+## Changed
+- Update the demo version to 7.4.0.
 
 # v7.3.1
 ## Added
