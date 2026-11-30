@@ -46,9 +46,8 @@ class PaymentLauncherActivity : AppCompatActivity() {
     private var amount by mutableStateOf("")
     private var description by mutableStateOf("")
     private var externalReference by mutableStateOf("")
-    private var showMlcOptions by mutableStateOf(false)
+    private var fiscalSite by mutableStateOf<FiscalSite?>(null)
     private var payerCondition by mutableStateOf<PayerCondition?>(null)
-    private var showMluOptions by mutableStateOf(false)
     private var ticketNumber by mutableStateOf("")
     private var payerEntityType by mutableStateOf<PayerEntityType?>(null)
     private var paymentMethods by mutableStateOf<List<PaymentMethodModel>>(emptyList())
@@ -70,6 +69,7 @@ class PaymentLauncherActivity : AppCompatActivity() {
         val amountLabel = getString(R.string.point_smartapp_demo_app_lab_payment_amount)
         val descriptionLabel = getString(R.string.point_smartapp_demo_app_lab_payment_description)
         val externalReferenceLabel = getString(R.string.point_smartapp_demo_app_lab_payment_external_reference)
+        val fiscalOptionsTitle = getString(R.string.point_smartapp_demo_app_fiscal_options_title)
         val automaticPrintingLabel = getString(R.string.point_smartapp_demo_app_description_is_automatic_printing)
         val sendPaymentLabel = getString(R.string.point_smartapp_demo_app_lab_send_payment_action)
         val loadPaymentMethodsLabel = getString(R.string.point_smartapp_demo_app_lab_get_payment_method_action)
@@ -99,23 +99,27 @@ class PaymentLauncherActivity : AppCompatActivity() {
                     value = externalReference,
                     onValueChange = { externalReference = it },
                 )
-                MlcPaymentOptions(
-                    expanded = showMlcOptions,
-                    onToggle = { showMlcOptions = !showMlcOptions },
-                    payerCondition = payerCondition,
-                    onPayerConditionChange = { payerCondition = it },
-                )
-                MluPaymentOptions(
-                    expanded = showMluOptions,
-                    onToggle = {
-                        if (showMluOptions) hideKeyboard()
-                        showMluOptions = !showMluOptions
+                DemoSectionTitle(text = fiscalOptionsTitle)
+                FiscalSiteSelector(
+                    selectedSite = fiscalSite,
+                    onSiteSelected = { site ->
+                        if (fiscalSite == FiscalSite.MLU && site != FiscalSite.MLU) hideKeyboard()
+                        fiscalSite = site
                     },
-                    ticketNumber = ticketNumber,
-                    onTicketNumberChange = { ticketNumber = it },
-                    payerEntityType = payerEntityType,
-                    onPayerEntityTypeChange = { payerEntityType = it },
                 )
+                when (fiscalSite) {
+                    null -> Unit
+                    FiscalSite.MLC -> MlcPaymentOptions(
+                        payerCondition = payerCondition,
+                        onPayerConditionChange = { payerCondition = it },
+                    )
+                    FiscalSite.MLU -> MluPaymentOptions(
+                        ticketNumber = ticketNumber,
+                        onTicketNumberChange = { ticketNumber = it },
+                        payerEntityType = payerEntityType,
+                        onPayerEntityTypeChange = { payerEntityType = it },
+                    )
+                }
                 DemoCheckbox(
                     label = automaticPrintingLabel,
                     checked = isPrintOnTerminal,
@@ -224,9 +228,9 @@ class PaymentLauncherActivity : AppCompatActivity() {
             .setPaymentMethod(lastPaymentMethodSelected)
             .setInstallments(installments)
             .setPrintOnTerminal(isPrintOnTerminal)
-            .setTaxes(payerCondition.takeIf { showMlcOptions }?.toTaxes())
-            .setTicketNumber(ticketNumber.takeIf { showMluOptions && it.isNotEmpty() })
-            .setPayerEntityType(payerEntityType.takeIf { showMluOptions })
+            .setTaxes(payerCondition.takeIf { fiscalSite == FiscalSite.MLC }?.toTaxes())
+            .setTicketNumber(ticketNumber.takeIf { fiscalSite == FiscalSite.MLU && it.isNotEmpty() })
+            .setPayerEntityType(payerEntityType.takeIf { fiscalSite == FiscalSite.MLU })
             .setPaymentTransactionMetadata(
                 externalReference?.takeIf { it.isNotEmpty() }?.let {
                     PaymentTransactionMetadata(externalReference = it)

@@ -41,7 +41,7 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
     private var isPrintOnTerminal by mutableStateOf(true)
     private var amount by mutableStateOf("")
     private var description by mutableStateOf("")
-    private var showMlcOptions by mutableStateOf(false)
+    private var fiscalSite by mutableStateOf<FiscalSite?>(null)
     private var payerCondition by mutableStateOf<PayerCondition?>(null)
     private var paymentMethods by mutableStateOf<List<PaymentMethodModel>>(emptyList())
     private var paymentMethodActionLabel by mutableStateOf("")
@@ -60,6 +60,7 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
         val title = getString(R.string.point_smartapp_demo_app_go_to_payment_legacy)
         val amountLabel = getString(R.string.point_smartapp_demo_app_lab_payment_amount)
         val descriptionLabel = getString(R.string.point_smartapp_demo_app_lab_payment_description)
+        val fiscalOptionsTitle = getString(R.string.point_smartapp_demo_app_fiscal_options_title)
         val automaticPrintingLabel = getString(R.string.point_smartapp_demo_app_description_is_automatic_printing)
         val sendPaymentLabel = getString(R.string.point_smartapp_demo_app_lab_send_payment_action)
         val loadPaymentMethodsLabel = getString(R.string.point_smartapp_demo_app_lab_get_payment_method_action)
@@ -84,12 +85,18 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
                     value = description,
                     onValueChange = { description = it },
                 )
-                MlcPaymentOptions(
-                    expanded = showMlcOptions,
-                    onToggle = { showMlcOptions = !showMlcOptions },
-                    payerCondition = payerCondition,
-                    onPayerConditionChange = { payerCondition = it },
+                DemoSectionTitle(text = fiscalOptionsTitle)
+                FiscalSiteSelector(
+                    selectedSite = fiscalSite,
+                    showMlu = false,
+                    onSiteSelected = { fiscalSite = it },
                 )
+                if (fiscalSite == FiscalSite.MLC) {
+                    MlcPaymentOptions(
+                        payerCondition = payerCondition,
+                        onPayerConditionChange = { payerCondition = it },
+                    )
+                }
                 DemoCheckbox(
                     label = automaticPrintingLabel,
                     checked = isPrintOnTerminal,
@@ -194,7 +201,7 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
             description = description,
             paymentMethod = lastPaymentMethodSelected,
             printOnTerminal = isPrintOnTerminal,
-            taxes = payerCondition.takeIf { showMlcOptions }?.toTaxes(),
+            taxes = payerCondition.takeIf { fiscalSite == FiscalSite.MLC }?.toTaxes(),
         ).apply {
             installments?.let { setInstallmentsForCreditCard(it) }
         }
