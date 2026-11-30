@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -119,12 +120,16 @@ class RefundsActivity : AppCompatActivity() {
         )
         DemoField(
             label = getString(R.string.point_smartapp_demo_app_refund_sdk_amount),
+            placeholder = getString(R.string.point_smartapp_demo_app_refund_sdk_amount_sites),
             value = sdkAmount,
             onValueChange = { sdkAmount = it },
             keyboardType = KeyboardType.Decimal,
             enabled = !sdkLoading,
         )
-        Text(text = getString(R.string.point_smartapp_demo_app_refund_sdk_partial_sites))
+        Text(
+            text = getString(R.string.point_smartapp_demo_app_refund_sdk_partial_sites),
+            style = MaterialTheme.typography.bodySmall,
+        )
         DemoField(
             label = getString(R.string.point_smartapp_demo_app_refund_sdk_key),
             value = sdkIdempotencyKey,

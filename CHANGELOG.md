@@ -1,5 +1,8 @@
 # Unreleased
 
+## Changed
+- [#688] Clarify partial refund availability in the amount field.
+
 ## Added
 - Add a Refund SDK tab for total and partial refunds with progress and result handling.
 
