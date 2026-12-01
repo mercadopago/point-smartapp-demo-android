@@ -4,10 +4,9 @@
 ## Added
 - Update SDK to 7.4.0.
 - Add a Refund SDK tab for total and partial refunds with progress and result handling.
-- Add MLU payment support with ticket number and payer entity type.
 
 ## Changed
-- Separate Chile and Uruguay fiscal options with a site selector.
+- Update the demo to 7.4.0, add MLU payment support with ticket number and payer entity type, and separate Chile and Uruguay fiscal options with a site selector.
 
 # v7.3.1
 ## Added
