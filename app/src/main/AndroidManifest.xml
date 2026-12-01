@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    package="com.mercadopago.android.point_smartapp_demo.app">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -9,18 +9,13 @@
         android:icon="@mipmap/point_smartapp_demo_app_ic_launcher"
         android:label="@string/point_smartapp_demo_app_name"
         android:supportsRtl="true"
-        tools:replace="android:theme"
         android:theme="@style/point_smartapp_demo_appTheme.main">
-        <activity
-            android:name=".view.sso.SingleSignOnActivity"
-            android:exported="false" />
         <activity
             android:name=".view.camera.LaunchScannerActivity"
             android:exported="false" />
         <activity
-            android:name=".view.payment.result.PaymentStatusActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:name=".view.payment.result.PaymentStatusApprovedActivity"
+            android:exported="false" />
         <activity
             android:name=".view.payment.launcher.PaymentFlowInstallmentsActivity"
             android:exported="false" />
@@ -57,10 +52,6 @@
             android:name=".view.bluetooth.BluetoothTestActivity"
             android:exported="false" />
         <activity
-            android:name=".view.payment.launcher.PaymentLauncherLegacyActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".view.payment.launcher.PaymentLauncherActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -71,13 +62,9 @@
         <meta-data android:name="com.mercadolibre.android.sdk.PLATFORM_ID"
             android:value="dev-main-test-app-demo" />
 
-        <meta-data android:name="com.mercadolibre.android.sdk.INTEGRATOR_ID"
-            android:value="dev_5b6136c6910011f1aad83ea9c60851a2" />
-
         <meta-data
             android:name="com.mercadolibre.android.sdk.CLIENT_ID"
-            android:value="131499441149417L" />
-
+            android:value="193213529837179L" />
         <meta-data
             android:name="com.mercadolibre.android.sdk.OAUTH_ENABLED"
             android:value="true" />

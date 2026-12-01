@@ -6,7 +6,7 @@ def setupAndroidReporting() {
     tasks.withType(Test) {
         // Whether or not classes without source location should be instrumented
         jacoco.includeNoLocationClasses = true
-        jacoco.excludes = ['jdk.internal.*', 'android.*', 'com.android.*', 'androidx.core.*']
+        jacoco.excludes = ['jdk.internal.*']
     }
 
     // Grab all build types and product flavors
@@ -75,7 +75,7 @@ def setupAndroidReporting() {
                 def javaTree = fileTree(dir: "${project.buildDir}/intermediates/javac/$sourceName/classes", excludes: fileFilter)
                 def kotlinTree = fileTree(dir: "${project.buildDir}/tmp/kotlin-classes/$sourceName", excludes: fileFilter)
                 classDirectories.from = files([javaTree], [kotlinTree])
-                executionData.from = files("${project.buildDir}/outputs/unit_test_code_coverage/${sourceName}UnitTest/${testTaskName}.exec")
+                executionData.from = files("${project.buildDir}/jacoco/${testTaskName}.exec")
                 def coverageSourceDirs = ["src/main/java",
                                           "src/$productFlavorName/java",
                                           "src/$buildTypeName/java"]

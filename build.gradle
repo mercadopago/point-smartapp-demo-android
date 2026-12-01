@@ -1,17 +1,13 @@
 buildscript {
     dependencies {
+        classpath "com.android.tools.build:gradle:$gradleBuildToolsVersion"
         classpath "org.jacoco:org.jacoco.core:$jacocoVersion"
-        classpath("app.cash.paparazzi:paparazzi-gradle-plugin:$paparazziVersion") {
-            exclude group: 'com.android.tools.build'
-            exclude group: 'com.android.tools'
-            exclude group: 'org.jetbrains.kotlin'
-        }
     }
 }
 plugins {
     id 'com.android.application' version '7.4.0' apply false
     id 'com.android.library' version '7.4.0' apply false
-    id 'org.jetbrains.kotlin.android' version '1.8.10' apply false
+    id 'org.jetbrains.kotlin.android' version '1.7.21' apply false
 }
 
 task clean(type: Delete) {

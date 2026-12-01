@@ -1,36 +1,3 @@
-# Unreleased
-
-## Added
-- Add a Refund SDK tab for total and partial refunds with progress and result handling.
-
-## Changed
-- Update the demo to 7.4.0, add MLU payment support with ticket number and payer entity type, and separate Chile and Uruguay fiscal options with a site selector.
-
-# v7.3.1
-## Added
-- Update SDK to 7.3.1 and add the SSO demo.
-- [ISPI-3971] Add local and online payment status queries.
-- Add Paparazzi previews for the SSO screen.
-
-## Changed
-- Migrate demo screens to Compose, reorganize Home, and remove the internal Maven repository.
-- Update the demo client ID and bitmap receipt.
-
-## Fixed
-- Fix Bluetooth device lists, pairing feedback, and stale payment errors.
-
-# v7.3.0
-- Version not generated.
-
-# v7.2.0
-## Added
-- Update integration SDK to 7.2.0 for Integrator ID support.
-- [ISPI-3067] Migrate point-mainapp-demo to point-smartapp-demo under MercadoPago namespace.
-
-# v7.1.0
-## Added
-- [ISPI-2644] New Activity with new payment flow that use payment methods as strings
-
 # v7.0.0
 ## Added
 - [ISPI-2848] Bump integration SDK to 7.0.0
@@ -61,6 +28,10 @@
 
 ## 5.0.4
 - Changed sub-merchant var to val to avoid payment flow & traceability inconsistencies
+
+# Unreleased
+## Added
+- [ISPI-3067] Migrate point-mainapp-demo to point-smartapp-demo under MercadoPago namespace
 
 # v5.0.3
 ## Fixed
