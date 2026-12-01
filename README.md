@@ -2,6 +2,8 @@
 
 This Android project shows how MainApp and MiniApp integrations use the Point Smart SDK to work with Mercado Pago Point. Start with the published kit to run the demo and find the examples available for your SDK version.
 
+The development demo bundles the published Integration SDK `7.4.0` AAR.
+
 ## Find the published SDK and its release branch
 
 For an integration with a pinned SDK version, open that version’s published release. For a new integration, choose the latest published release that provides an integration kit. Use the associated `release/*` branch as the demo reference and the published tag for the exact source. Use the SDK, documentation, and demo identified by that same release. [GitHub Releases](https://github.com/mercadopago/point-smartapp-demo-android/releases)
