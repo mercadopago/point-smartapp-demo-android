@@ -47,17 +47,19 @@ class RefundsActivity : AppCompatActivity() {
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         setDemoContent {
             DemoScreen(title = getString(R.string.point_smartapp_demo_app_button_refunds)) {
-                TabRow(selectedTabIndex = selectedTab) {
-                    Tab(
-                        selected = selectedTab == 0,
-                        onClick = { selectedTab = 0 },
-                        text = { Text(getString(R.string.point_smartapp_demo_app_refund_tab_api)) },
-                    )
-                    Tab(
-                        selected = selectedTab == 1,
-                        onClick = { selectedTab = 1 },
-                        text = { Text(getString(R.string.point_smartapp_demo_app_refund_tab_sdk)) },
-                    )
+                if (IS_SDK_REFUND_TAB_ENABLED) {
+                    TabRow(selectedTabIndex = selectedTab) {
+                        Tab(
+                            selected = selectedTab == 0,
+                            onClick = { selectedTab = 0 },
+                            text = { Text(getString(R.string.point_smartapp_demo_app_refund_tab_api)) },
+                        )
+                        Tab(
+                            selected = selectedTab == 1,
+                            onClick = { selectedTab = 1 },
+                            text = { Text(getString(R.string.point_smartapp_demo_app_refund_tab_sdk)) },
+                        )
+                    }
                 }
                 if (selectedTab == 0) {
                     PublicApiRefundTab()
@@ -229,5 +231,9 @@ class RefundsActivity : AppCompatActivity() {
             }
             feedback = DemoFeedback(message, isError = true)
         }
+    }
+
+    private companion object {
+        const val IS_SDK_REFUND_TAB_ENABLED = false
     }
 }
