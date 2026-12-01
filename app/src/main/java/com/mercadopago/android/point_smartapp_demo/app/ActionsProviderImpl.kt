@@ -11,30 +11,20 @@ import com.mercadopago.android.point_smartapp_demo.app.view.bluetooth.printer.Pr
 import com.mercadopago.android.point_smartapp_demo.app.view.camera.LaunchScannerActivity
 import com.mercadopago.android.point_smartapp_demo.app.view.info.SmartInfoActivity
 import com.mercadopago.android.point_smartapp_demo.app.view.payment.launcher.PaymentLauncherActivity
-import com.mercadopago.android.point_smartapp_demo.app.view.payment.launcher.PaymentLauncherLegacyActivity
-import com.mercadopago.android.point_smartapp_demo.app.view.payment.result.PaymentStatusActivity
+import com.mercadopago.android.point_smartapp_demo.app.view.payment.result.PaymentStatusApprovedActivity
+import com.mercadopago.android.point_smartapp_demo.app.view.printer.PrinterBitmapActivity
+import com.mercadopago.android.point_smartapp_demo.app.view.printer.PrinterCustomTagActivity
 import com.mercadopago.android.point_smartapp_demo.app.view.refunds.RefundsActivity
-import com.mercadopago.android.point_smartapp_demo.app.view.sso.SingleSignOnActivity
 
 object ActionsProviderImpl : ActionsProvider {
     override fun getActions(context: Context): List<ActionModel> {
         return listOf(
-            ActionModel(
-                title = context.getString(R.string.point_smartapp_demo_app_go_to_payment_legacy),
-                icon = AppCompatResources.getDrawable(
-                    context,
-                    R.drawable.point_smartapp_demo_app_ic_payments
-                ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_payments,
-                action = HomeActions.LaunchActivity(PaymentLauncherLegacyActivity::class.java)
-            ),
             ActionModel(
                 title = context.getString(R.string.point_smartapp_demo_app_go_to_payment),
                 icon = AppCompatResources.getDrawable(
                     context,
                     R.drawable.point_smartapp_demo_app_ic_payments
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_payments,
                 action = HomeActions.LaunchActivity(PaymentLauncherActivity::class.java)
             ),
             ActionModel(
@@ -43,17 +33,7 @@ object ActionsProviderImpl : ActionsProvider {
                     context,
                     R.drawable.point_smartapp_demo_app_ic_payments
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_payments,
-                action = HomeActions.LaunchActivity(PaymentStatusActivity::class.java)
-            ),
-            ActionModel(
-                title = context.getString(R.string.point_smartapp_demo_app_sso_title),
-                icon = AppCompatResources.getDrawable(
-                    context,
-                    R.drawable.point_smartapp_demo_app_ic_done
-                ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_done,
-                action = HomeActions.LaunchActivity(SingleSignOnActivity::class.java)
+                action = HomeActions.LaunchActivity(PaymentStatusApprovedActivity::class.java)
             ),
             ActionModel(
                 title = context.getString(R.string.point_smartapp_demo_app_button_bluetooth_tools),
@@ -61,7 +41,6 @@ object ActionsProviderImpl : ActionsProvider {
                     context,
                     R.drawable.point_smartapp_demo_app_ic_bluetooth
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_bluetooth,
                 action = HomeActions.LaunchActivity(BluetoothTestActivity::class.java)
             ),
             ActionModel(
@@ -70,7 +49,6 @@ object ActionsProviderImpl : ActionsProvider {
                     context,
                     R.drawable.point_smartapp_demo_app_ic_bluetooth
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_bluetooth,
                 action = HomeActions.LaunchBtUi(MPManager)
             ),
             ActionModel(
@@ -79,7 +57,6 @@ object ActionsProviderImpl : ActionsProvider {
                     context,
                     R.drawable.point_smartapp_demo_app_ic_payments
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_payments,
                 action = HomeActions.LaunchActivity(RefundsActivity::class.java)
             ),
             ActionModel(
@@ -88,17 +65,23 @@ object ActionsProviderImpl : ActionsProvider {
                     context,
                     R.drawable.point_smartapp_demo_app_black_ic_print
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_black_ic_print,
                 action = HomeActions.LaunchActivity(PrinterTestActivity::class.java)
             ),
             ActionModel(
-                title = context.getString(R.string.point_smartapp_demo_app_home_tile_point_printer),
+                title = context.getString(R.string.point_smartapp_demo_app_home_printer_bitmap),
                 icon = AppCompatResources.getDrawable(
                     context,
                     R.drawable.point_smartapp_demo_app_black_ic_print
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_black_ic_print,
-                action = HomeActions.OpenPointPrinterOptions
+                action = HomeActions.LaunchActivity(PrinterBitmapActivity::class.java)
+            ),
+            ActionModel(
+                title = context.getString(R.string.point_smartapp_demo_app_home_printer_custom_tag),
+                icon = AppCompatResources.getDrawable(
+                    context,
+                    R.drawable.point_smartapp_demo_app_black_ic_print
+                ),
+                action = HomeActions.LaunchActivity(PrinterCustomTagActivity::class.java)
             ),
             ActionModel(
                 title = context.getString(R.string.point_smartapp_demo_app_cammera_scanner_main_title),
@@ -106,7 +89,6 @@ object ActionsProviderImpl : ActionsProvider {
                     context,
                     R.drawable.point_smartapp_demo_app_ic_qr_code
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_qr_code,
                 action = HomeActions.LaunchActivity(LaunchScannerActivity::class.java)
             ),
             ActionModel(
@@ -115,7 +97,6 @@ object ActionsProviderImpl : ActionsProvider {
                     context,
                     R.drawable.point_smartapp_demo_app_ic_info
                 ),
-                iconRes = R.drawable.point_smartapp_demo_app_ic_info,
                 action = HomeActions.LaunchActivity(SmartInfoActivity::class.java)
             ),
         )

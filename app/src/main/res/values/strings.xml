@@ -3,47 +3,16 @@
     <string name="point_smartapp_demo_app_lab_send_payment_action">Launch Payment</string>
     <string name="point_smartapp_demo_app_lab_get_payment_method_action">Get Payment method</string>
     <string name="point_smartapp_demo_app_title">Point SmartApp Demo</string>
-    <string name="point_smartapp_demo_app_home_group_payments">Payments</string>
-    <string name="point_smartapp_demo_app_home_group_printing">Printing</string>
-    <string name="point_smartapp_demo_app_home_group_bluetooth">Bluetooth</string>
-    <string name="point_smartapp_demo_app_home_tile_legacy">Legacy</string>
-    <string name="point_smartapp_demo_app_home_tile_payment">Latest</string>
-    <string name="point_smartapp_demo_app_home_tile_status">Status</string>
-    <string name="point_smartapp_demo_app_home_tile_refunds">Refunds</string>
-    <string name="point_smartapp_demo_app_home_tile_bluetooth_printer">Bluetooth printer</string>
-    <string name="point_smartapp_demo_app_home_tile_point_printer">Point printer</string>
-    <string name="point_smartapp_demo_app_printer_option_image">Image</string>
-    <string name="point_smartapp_demo_app_printer_option_custom_tags">Custom Tags</string>
-    <string name="point_smartapp_demo_app_printer_options_description">Choose a format to print with Point printer.</string>
-    <string name="point_smartapp_demo_app_home_tile_bluetooth_tools">Bluetooth Tools</string>
-    <string name="point_smartapp_demo_app_home_tile_bluetooth_settings">Bluetooth Settings</string>
-    <string name="point_smartapp_demo_app_home_tile_camera_scanner">Camera Scanner</string>
-    <string name="point_smartapp_demo_app_home_tile_smart_info">Smart Info</string>
-    <string name="point_smartapp_demo_app_home_version_accessibility">Show app version</string>
     <string name="point_smartapp_demo_app_lab_payment_amount">Amount</string>
     <string name="point_smartapp_demo_app_lab_payment_description">Description</string>
-    <string name="point_smartapp_demo_app_lab_payment_external_reference">External Reference</string>
     <string name="point_smartapp_demo_app_lab_tax">Tax</string>
-    <string name="point_smartapp_demo_app_fiscal_options_title">Fiscal options</string>
-    <string name="point_smartapp_demo_app_fiscal_options_mlc">Only Chile (MLC)</string>
-    <string name="point_smartapp_demo_app_fiscal_options_mlu">Only Uruguay (MLU)</string>
-    <string name="point_smartapp_demo_app_payment_option_not_set">Not set</string>
-    <string name="point_smartapp_demo_app_lab_ticket_number">Ticket number</string>
-    <string name="point_smartapp_demo_app_lab_payer_entity_type">Payer entity type</string>
-    <string name="point_smartapp_demo_app_mlu_options_help">Business sellers must provide a ticket number (1–9 digits, no leading zeros) and select a payer type. Individual sellers leave both fields unset.</string>
-    <string name="point_smartapp_demo_app_go_to_payment">Go to payment (Latest)</string>
-    <string name="point_smartapp_demo_app_go_to_payment_legacy">Go to payment (Legacy)</string>
+    <string name="point_smartapp_demo_app_go_to_payment">Go to payment</string>
     <string name="point_smartapp_demo_app_payment_success">The payment has been successful</string>
     <string name="point_smartapp_demo_app_lab_reference">Reference</string>
     <string name="point_smartapp_demo_app_payment_error">The payment failed</string>
     <string name="point_smartapp_demo_app_lab_error_reference">Error </string>
     <string name="point_smartapp_demo_app_lab_back_to_home_action">Back to home</string>
     <string name="point_smartapp_demo_app_lab_done_copy">Done</string>
-    <string name="point_smartapp_demo_app_accessibility_back">Back</string>
-    <string name="point_smartapp_demo_app_accessibility_dismiss_message">Dismiss message</string>
-    <string name="point_smartapp_demo_app_payment_method_dialog_title">Payment method</string>
-    <string name="point_smartapp_demo_app_printer_selector_title">Select a printer</string>
-    <string name="point_smartapp_demo_app_payment_methods_load_error">Could not load payment methods. Try again.</string>
 
     <!-- Bluetooth -->
     <string name="point_smartapp_demo_app_button_bluetooth_tools">Bluetooth Tools</string>
@@ -60,30 +29,9 @@
     <string name="point_smartapp_demo_app_make_print_label_large_text">print large text</string>
     <string name="point_smartapp_demo_app_clear_label">clear</string>
     <string name="point_smartapp_demo_app_error_msg_data_empty">Data to print is required</string>
-    <string name="point_smartapp_demo_app_printer_use_long_sample">Use long text example</string>
-    <string name="point_smartapp_demo_app_printer_result_success">Print completed successfully.</string>
-    <string name="point_smartapp_demo_app_printer_result_not_found">Printer not found.</string>
-    <string name="point_smartapp_demo_app_printer_result_connection_failed">Printer connection failed.</string>
-    <string name="point_smartapp_demo_app_printer_result_unknown_error">Printing failed due to an unexpected error.</string>
-    <string name="point_smartapp_demo_app_printer_result_select_device">Select a printer before printing.</string>
-    <string name="point_smartapp_demo_app_bluetooth_operation_failed">Bluetooth operation failed. Check the connection and try again.</string>
 
 
     <!-- Refunds -->
-    <string name="point_smartapp_demo_app_refund_tab_api">Public API</string>
-    <string name="point_smartapp_demo_app_refund_tab_sdk">Refund SDK</string>
-    <string name="point_smartapp_demo_app_refund_sdk_description">Leave amount blank for a total refund, or enter an amount for a partial refund. The idempotency key is optional.</string>
-    <string name="point_smartapp_demo_app_refund_sdk_amount">Amount (optional)</string>
-    <string name="point_smartapp_demo_app_refund_sdk_partial_sites">Partial refunds are available only in Mexico (MLM) and Chile (MLC). Total refunds are available in all sites.</string>
-    <string name="point_smartapp_demo_app_refund_sdk_key">Idempotency key (optional)</string>
-    <string name="point_smartapp_demo_app_refund_sdk_send">Send refund with SDK</string>
-    <string name="point_smartapp_demo_app_refund_sdk_invalid_amount">Enter a positive amount, or leave the field blank for a total refund.</string>
-    <string name="point_smartapp_demo_app_refund_sdk_invalid_key">The idempotency key cannot contain only spaces.</string>
-    <string name="point_smartapp_demo_app_refund_sdk_not_supported">La versión instalada de Point no admite devoluciones mediante el SDK.</string>
-    <string name="point_smartapp_demo_app_refund_sdk_processing">Procesando devolución…</string>
-    <string name="point_smartapp_demo_app_refund_sdk_result_timeout">Resultado desconocido. Consulta la devolución antes de reintentar y usa la misma clave de idempotencia si la tienes.</string>
-    <string name="point_smartapp_demo_app_refund_sdk_transport_error">The SDK could not obtain a refund response.</string>
-    <string name="point_smartapp_demo_app_refund_sdk_result">Status: %1$s\nRefund ID: %2$s\nAmount: %3$s\nIdempotency key: %4$s\nError code: %5$s</string>
     <string name="point_smartapp_demo_app_button_refunds">Refunds UI</string>
     <string name="point_smartapp_demo_app_description_refunds">Refunds can be performed using the public MP API. The Access token must have permissions over the Seller Account using the OAuth Flow</string>
     <string name="point_smartapp_demo_app_lab_access_token">OAuth Access Token</string>
@@ -91,26 +39,20 @@
     <string name="point_smartapp_demo_app_lab_refund_payment_id">Payment id</string>
     <string name="point_smartapp_demo_app_lab_send_refund_action">Refund</string>
     <string name="point_smartapp_demo_app_lab_refund_result_text">Payment %1$s refunded</string>
-    <string name="point_smartapp_demo_app_refund_invalid_payment_id">Enter a valid positive payment ID.</string>
-    <string name="point_smartapp_demo_app_refund_access_token_required">Enter the OAuth access token.</string>
-    <string name="point_smartapp_demo_app_refund_failed_connection">Could not complete the refund. Check your connection and try again.</string>
-    <string name="point_smartapp_demo_app_refund_failed_http">Refund failed (HTTP %1$d). Check the payment ID and OAuth permissions.</string>
 
     <!-- Print   -->
-    <string name="point_smartapp_demo_app_home_printer_bitmap">Point printer · Image</string>
-    <string name="point_smartapp_demo_app_home_descption_printer_bitmap">Print a demo receipt with an image and text.</string>
+    <string name="point_smartapp_demo_app_home_printer_bitmap">Embedded printer test</string>
+    <string name="point_smartapp_demo_app_home_descption_printer_bitmap">To print a test bitmap image go to the print image button</string>
     <string name="point_smartapp_demo_app_home_result_successful_description_printer_bitmap">%s printing</string>
     <string name="point_smartapp_demo_app_home_result_failure_description_printer_bitmap">Printing failed for this reason: %s</string>
-    <string name="point_smartapp_demo_app_text_button_printer_bitmap">Print receipt</string>
-    <string name="point_smartapp_demo_app_receipt_load_failed">Could not load the demo receipt.</string>
+    <string name="point_smartapp_demo_app_text_button_printer_bitmap">Print image</string>
 
     <!-- custom tag -->
-    <string name="point_smartapp_demo_app_home_printer_custom_tag">Point printer · Custom Tags</string>
-    <string name="point_smartapp_demo_app_text_button_printer_custom_tag">Print custom tags</string>
-    <string name="point_smartapp_demo_app_home_descption_printer_custom_tag">Enter custom tags or paste DTE content with scrcpy (Chile only).</string>
+    <string name="point_smartapp_demo_app_home_printer_custom_tag">Custom tag test</string>
+    <string name="point_smartapp_demo_app_text_button_printer_custom_tag">Print custom tag</string>
+    <string name="point_smartapp_demo_app_home_descption_printer_custom_tag">To print a custom tag. You can paste custom tag or DTE using scrcpy Only chile</string>
     <string name="point_smartapp_demo_app_home_print_pdf417_in_boleta_custom_tag">If you want to print a PDF417 in Boleta check here</string>
     <string name="point_smartapp_demo_app_home_print_payment_method_selected_custom_tag">Payment Method selected: %s</string>
-    <string name="point_smartapp_demo_app_custom_tag_sample_text">{br}--------------------------------{br}{center}{w}COMPROBANTE DE ENTREGA{/w}{br}{br}{s}Nro pedido: 12345{/s}{br}{s}Tienda: Tienda de prueba{/s}{br}--------------------------------{br}{center}{s}ITEM(S) DESPACHO{/s}{br}{br}{s}SKU: 4065432630504{/s}{br}{s}ARTICULO: BALON FUTBOL{/s}{br}{s}          WUCL LGE EHV240424{/s}{br}{s}CANTIDAD: 1{/s}{br}{br}{s}ENTREGAR: 06/06/2024{/s}{br}{s}DIRECCION: METROPOLITANA{/s}{br}{s}RECIBE: John{/s}{br}{s}entrega a cliente en{/s}{br}{s}horario am{/s}{br}--------------------------------{br}</string>
 
     <!-- Camera Scanner -->
     <string name="point_smartapp_demo_app_cammera_scanner_main_title">Camera Scanner</string>
@@ -135,8 +77,6 @@
     <string name="point_smartapp_demo_app_sdk_version_text">SDK version: %s</string>
     <string name="point_smartapp_demo_app_payment_module_version_text">Payment module version: %s</string>
     <string name="point_smartapp_demo_app_smart_info_title">Smart info</string>
-    <string name="point_smartapp_demo_app_smart_info_load_error">Could not load Smart Info. Try again.</string>
-    <string name="point_smartapp_demo_app_scanner_result_error">Scanner returned an error. Try again.</string>
     <string name="point_smartapp_demo_app_btn_go_back">Go back</string>
     <string name="point_smartapp_demo_app_version_name">Version app: %s</string>
 
@@ -145,82 +85,13 @@
 
     <string name="point_smartapp_demo_app_lab_hind_external_reference">Insert external reference</string>
     <string name="point_smartapp_demo_app_lab_text_go_to_payment_status">Go to payment status</string>
-
-    <string name="point_smartapp_demo_app_payment_status_title">Payment status</string>
-    <string name="point_smartapp_demo_app_payment_status_description">Query a payment through the SDK and inspect the complete public response.</string>
-    <string name="point_smartapp_demo_app_payment_status_query_type">Data source</string>
-    <string name="point_smartapp_demo_app_payment_status_local">Local</string>
-    <string name="point_smartapp_demo_app_payment_status_online">Online</string>
-    <string name="point_smartapp_demo_app_payment_status_reference_helper">Uses the exact external reference sent when creating the payment.</string>
-    <string name="point_smartapp_demo_app_payment_status_search">Get payment status</string>
-    <string name="point_smartapp_demo_app_payment_status_loading">Loading payment status</string>
-    <string name="point_smartapp_demo_app_payment_status_required">Enter a reference to continue.</string>
-    <string name="point_smartapp_demo_app_payment_status_online_result">Online data returned by PaymentStatus.getOnlinePaymentStatus().</string>
-    <string name="point_smartapp_demo_app_payment_status_local_result">Local data returned by PaymentStatus.getPaymentStatus().</string>
-    <string name="point_smartapp_demo_app_payment_status_local_found">Payment found</string>
-    <string name="point_smartapp_demo_app_payment_status_error">The payment status could not be retrieved.</string>
-    <string name="point_smartapp_demo_app_payment_status_error_code">Error code: %1$s</string>
-    <string name="point_smartapp_demo_app_payment_status_not_found_warning">Payment not found. This result alone does not prove that no charge occurred.</string>
-    <string name="point_smartapp_demo_app_payment_status_not_available">—</string>
-    <string name="point_smartapp_demo_app_payment_status_local_section_response">PaymentResponse (local)</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_payment_reference">paymentReference</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_external_reference">externalReference</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_payment_amount">paymentAmount</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_tip_amount">tipAmount</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_installments">paymentInstallments</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_method">paymentMethod</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_brand_name">paymentBrandName</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_last_four_digits">paymentLastFourDigits</string>
-    <string name="point_smartapp_demo_app_payment_status_local_field_creation_date">paymentCreationDate</string>
-    <string name="point_smartapp_demo_app_payment_status_online_section_payment">OnlinePaymentData</string>
-    <string name="point_smartapp_demo_app_payment_status_online_section_amounts">amounts</string>
-    <string name="point_smartapp_demo_app_payment_status_online_section_installments">installments</string>
-    <string name="point_smartapp_demo_app_payment_status_online_section_method">paymentMethod</string>
-    <string name="point_smartapp_demo_app_payment_status_online_section_dates">dates</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_id">id</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_external_reference">externalReference</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_status">status</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_status_detail">statusDetail</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_description">description</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_base_amount">baseAmount</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_tip_amount">tipAmount</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_transaction_amount">transactionAmount</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_total_paid_amount">totalPaidAmount</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_refunded_amount">transactionAmountRefunded</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_currency">currencyId</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_installment_count">count</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_installment_amount">amount</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_method_id">paymentMethodId</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_method_type">type</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_last_four_digits">lastFourDigits</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_date_created">dateCreated</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_date_approved">dateApproved</string>
-    <string name="point_smartapp_demo_app_payment_status_online_field_date_updated">dateLastUpdated</string>
-    <!-- Single Sign-On -->
-    <string name="point_smartapp_demo_app_sso_title">Single Sign-On</string>
-    <string name="point_smartapp_demo_app_sso_request">Request identity token</string>
-    <string name="point_smartapp_demo_app_sso_processing">Processing request…</string>
-    <string name="point_smartapp_demo_app_sso_waiting">Waiting for authorization in Mercado Pago…</string>
-    <string name="point_smartapp_demo_app_sso_identity_token">Identity token (JWT)</string>
-    <string name="point_smartapp_demo_app_sso_success">Identity token received</string>
-    <string name="point_smartapp_demo_app_sso_error">SSO failed (code: %1$d): %2$s</string>
-    <string name="point_smartapp_demo_app_bluetooth_search">Search for devices</string>
-    <string name="point_smartapp_demo_app_bluetooth_searching">Searching for nearby devices</string>
-    <string name="point_smartapp_demo_app_bluetooth_changing_power">Updating Bluetooth</string>
-    <string name="point_smartapp_demo_app_bluetooth_pair">Pair</string>
-    <string name="point_smartapp_demo_app_bluetooth_forget">Forget</string>
-    <string name="point_smartapp_demo_app_bluetooth_cancel">Cancel</string>
-    <string name="point_smartapp_demo_app_bluetooth_pairing">Pairing…</string>
-    <string name="point_smartapp_demo_app_bluetooth_forgetting">Forgetting…</string>
-    <string name="point_smartapp_demo_app_bluetooth_paired_label">Paired</string>
-    <string name="point_smartapp_demo_app_bluetooth_available_label">Found</string>
-    <string name="point_smartapp_demo_app_bluetooth_paired">Device paired.</string>
-    <string name="point_smartapp_demo_app_bluetooth_forgotten">Device forgotten. Search again to pair it.</string>
-    <string name="point_smartapp_demo_app_bluetooth_pairing_failed">Pairing was cancelled or failed. Search again to retry.</string>
-    <string name="point_smartapp_demo_app_bluetooth_operation_timeout">The operation timed out. Check Bluetooth and try again.</string>
-    <string name="point_smartapp_demo_app_bluetooth_forget_title">Forget device?</string>
-    <string name="point_smartapp_demo_app_bluetooth_forget_description">Remove %1$s from paired devices? You will need to pair it again to use it.</string>
-    <string name="point_smartapp_demo_app_bluetooth_no_paired">No paired devices.</string>
-    <string name="point_smartapp_demo_app_bluetooth_no_available">Put the device in pairing mode and search for nearby devices.</string>
-    <string name="point_smartapp_demo_app_bluetooth_disabled">Turn on Bluetooth to find and pair devices.</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_amount">Amount:</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_payment_method">payment method:</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_payment_reference">payment reference:</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_payment_creation_date">payment creation date:</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_sn_number">SN Device: </string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_payment_last_four_digits">last 4 digits:</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_payment_brand_name">brand name:</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_payment_installment">installment:</string>
+    <string name="point_smartapp_demo_app_lab_text_go_to_payment_status_payment_tip_amount">Tip amount:</string>
 </resources>

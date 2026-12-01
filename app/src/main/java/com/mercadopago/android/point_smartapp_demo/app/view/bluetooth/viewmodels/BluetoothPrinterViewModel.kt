@@ -17,6 +17,8 @@ class BluetoothPrinterViewModel : ViewModel() {
     private val _printerEventLiveDataLiveData = MutableLiveData<PrinterEvents>()
     val printerEventLiveDataLiveData: LiveData<PrinterEvents> get() = _printerEventLiveDataLiveData
 
+    var isPasteLargeText = false
+
     fun makePrint(stringToPrint: String, addressDevices: String? = null) {
 
         if (stringToPrint.isEmpty()) {
@@ -57,7 +59,7 @@ class BluetoothPrinterViewModel : ViewModel() {
                         }
                 }
             } else {
-                _printerEventLiveDataLiveData.postValue(PrinterEvents.OutputResult(makePrintResult))
+                _printerEventLiveDataLiveData.postValue(PrinterEvents.OutputResult(makePrintResult.name))
             }
         }
     }

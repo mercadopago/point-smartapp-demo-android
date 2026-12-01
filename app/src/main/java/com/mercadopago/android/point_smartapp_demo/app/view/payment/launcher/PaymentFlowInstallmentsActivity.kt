@@ -3,73 +3,58 @@ package com.mercadopago.android.point_smartapp_demo.app.view.payment.launcher
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.mercadolibre.android.point_integration_sdk.nativesdk.MPManager
 import com.mercadolibre.android.point_integration_sdk.nativesdk.message.utils.doIfError
 import com.mercadolibre.android.point_integration_sdk.nativesdk.message.utils.doIfSuccess
-import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.data.InstallmentAmount
-import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoFeedback
-import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoFeedbackBanner
-import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoProgress
-import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoScreen
-import com.mercadopago.android.point_smartapp_demo.app.view.ui.setDemoContent
+import com.mercadopago.android.point_smartapp_demo.app.R
+import com.mercadopago.android.point_smartapp_demo.app.databinding.PointSmartappDemoAppActivityPaymentFlowInstallmetsBinding
+import com.mercadopago.android.point_smartapp_demo.app.util.gone
+import com.mercadopago.android.point_smartapp_demo.app.util.visible
+import com.mercadopago.android.point_smartapp_demo.app.view.payment.adapter.PaymentInstallmentAdapter
 
 class PaymentFlowInstallmentsActivity : AppCompatActivity() {
 
+    private val binding: PointSmartappDemoAppActivityPaymentFlowInstallmetsBinding by lazy {
+        PointSmartappDemoAppActivityPaymentFlowInstallmetsBinding.inflate(layoutInflater)
+    }
+
     private val amount by lazy { intent.getStringExtra(AMOUNT) }
-    private var installments by mutableStateOf<List<InstallmentAmount>>(emptyList())
-    private var isLoading by mutableStateOf(false)
-    private var feedback by mutableStateOf<DemoFeedback?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val screenTitle = "Installments"
-        val totalAmountLabel = TOTAL_AMOUNT
-        val progressLabel = "Loading installments"
+        setContentView(binding.root)
 
-        setDemoContent {
-            DemoScreen(title = screenTitle) {
-                Text(text = amount.orEmpty())
-                Text(text = totalAmountLabel)
-                if (isLoading) DemoProgress(label = progressLabel)
-                installments.forEach { installment ->
-                    OutlinedCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = {
-                            installment.installment?.let(::returnInstallmentsResult) ?: run {
-                                setResult(RESULT_CANCELED)
-                                finish()
-                            }
-                        },
-                    ) {
-                        Text(
-                            text = "${installment.installment}X ${installment.amount}",
-                            modifier = Modifier.padding(16.dp),
-                        )
-                    }
-                }
-                DemoFeedbackBanner(feedback) { cancelAfterError() }
+        setView()
+        val adapter = PaymentInstallmentAdapter { installmentAmount ->
+            installmentAmount.installment?.let { installments ->
+                returnInstallmentsResult(installments)
+            } ?: run {
+                setResult(RESULT_CANCELED)
+                finish()
             }
         }
-        getInstallments()
+        getRecyclerView(adapter)
     }
 
-    private fun getInstallments() {
+    private fun setView() {
+        binding.apply {
+            textAmount.text = amount.orEmpty()
+            textAmountTotal.text = TOTAL_AMOUNT
+        }
+    }
+
+    private fun getRecyclerView(adapter: PaymentInstallmentAdapter) {
         amount?.let { amountValue ->
-            isLoading = true
-            MPManager.paymentInstallmentTools.getInstallmentsAmount({ response ->
-                isLoading = false
-                response.doIfSuccess { result ->
-                    if (result.isNotEmpty()) {
-                        installments = result
+            binding.progressBar.visible()
+            MPManager.paymentInstallmentTools.getInstallmentsAmount({ mpResponse ->
+                binding.progressBar.gone()
+                mpResponse.doIfSuccess { installments ->
+                    if (installments.isNotEmpty()) {
+                        adapter.submitList(installments)
+                        setRecyclerView(adapter)
                     } else {
                         showErrorAndReturnCancelled(ERROR_NO_INSTALLMENTS)
                     }
@@ -77,7 +62,20 @@ class PaymentFlowInstallmentsActivity : AppCompatActivity() {
                     showErrorAndReturnCancelled(error.message ?: ERROR_NO_INSTALLMENTS)
                 }
             }, amountValue)
-        } ?: showErrorAndReturnCancelled(ERROR_INVALID_AMOUNT)
+        } ?: run {
+            showErrorAndReturnCancelled(ERROR_INVALID_AMOUNT)
+        }
+    }
+
+    private fun setRecyclerView(adapter: PaymentInstallmentAdapter) {
+        binding.rvListInstallments.apply {
+            layoutManager = LinearLayoutManager(
+                this@PaymentFlowInstallmentsActivity,
+                RecyclerView.VERTICAL,
+                false
+            )
+            this.adapter = adapter
+        }
     }
 
     private fun returnInstallmentsResult(installments: Int) {
@@ -89,12 +87,18 @@ class PaymentFlowInstallmentsActivity : AppCompatActivity() {
     }
 
     private fun showErrorAndReturnCancelled(errorMessage: String) {
-        feedback = DemoFeedback(errorMessage, isError = true)
-    }
-
-    private fun cancelAfterError() {
-        setResult(RESULT_CANCELED)
-        finish()
+        Snackbar.make(
+            binding.root,
+            errorMessage,
+            Snackbar.LENGTH_LONG
+        ).setBackgroundTint(getColor(R.color.design_default_color_error))
+            .addCallback(object : Snackbar.Callback() {
+                override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                    setResult(RESULT_CANCELED)
+                    finish()
+                }
+            })
+            .show()
     }
 
     companion object {
