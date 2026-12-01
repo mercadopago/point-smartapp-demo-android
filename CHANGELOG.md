@@ -1,7 +1,8 @@
 # Unreleased
 
+# v7.4.0
 ## Added
-- Add a Refund SDK tab for total and partial refunds with progress and result handling.
+- Update SDK to 7.4.0 and add a Refund SDK tab for total and partial refunds with progress and result handling.
 
 # v7.3.1
 ## Added
