@@ -1,5 +1,8 @@
 # Unreleased
 
+## Changed
+- Hide the Refund SDK tab in the demo until its release.
+
 # v7.4.0
 ## Added
 - Update SDK to 7.4.0.
