@@ -17,7 +17,6 @@ import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.data.Pay
 import com.mercadopago.android.point_smartapp_demo.app.R
 import com.mercadopago.android.point_smartapp_demo.app.util.hideKeyboard
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoCheckbox
-import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoDropdown
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoFeedback
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoFeedbackBanner
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoField
@@ -42,7 +41,8 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
     private var isPrintOnTerminal by mutableStateOf(true)
     private var amount by mutableStateOf("")
     private var description by mutableStateOf("")
-    private var payerCondition by mutableStateOf(NO_TAX)
+    private var fiscalSite by mutableStateOf<FiscalSite?>(null)
+    private var payerCondition by mutableStateOf<PayerCondition?>(null)
     private var paymentMethods by mutableStateOf<List<PaymentMethodModel>>(emptyList())
     private var paymentMethodActionLabel by mutableStateOf("")
     private var amountError by mutableStateOf<String?>(null)
@@ -60,14 +60,13 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
         val title = getString(R.string.point_smartapp_demo_app_go_to_payment_legacy)
         val amountLabel = getString(R.string.point_smartapp_demo_app_lab_payment_amount)
         val descriptionLabel = getString(R.string.point_smartapp_demo_app_lab_payment_description)
-        val taxLabel = getString(R.string.point_smartapp_demo_app_lab_tax)
+        val fiscalOptionsTitle = getString(R.string.point_smartapp_demo_app_fiscal_options_title)
         val automaticPrintingLabel = getString(R.string.point_smartapp_demo_app_description_is_automatic_printing)
         val sendPaymentLabel = getString(R.string.point_smartapp_demo_app_lab_send_payment_action)
         val loadPaymentMethodsLabel = getString(R.string.point_smartapp_demo_app_lab_get_payment_method_action)
         val paymentMethodTitle = "Payment method"
         val progressLabel = "Processing payment"
         paymentMethodActionLabel = loadPaymentMethodsLabel
-        val payerConditions = listOf(NO_TAX) + PayerCondition.values().map { it.name }
 
         setDemoContent {
             DemoScreen(title = title) {
@@ -86,12 +85,18 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
                     value = description,
                     onValueChange = { description = it },
                 )
-                DemoDropdown(
-                    label = taxLabel,
-                    selected = payerCondition,
-                    options = payerConditions,
-                    onSelected = { payerCondition = it },
+                DemoSectionTitle(text = fiscalOptionsTitle)
+                FiscalSiteSelector(
+                    selectedSite = fiscalSite,
+                    showMlu = false,
+                    onSiteSelected = { fiscalSite = it },
                 )
+                if (fiscalSite == FiscalSite.MLC) {
+                    MlcPaymentOptions(
+                        payerCondition = payerCondition,
+                        onPayerConditionChange = { payerCondition = it },
+                    )
+                }
                 DemoCheckbox(
                     label = automaticPrintingLabel,
                     checked = isPrintOnTerminal,
@@ -196,7 +201,7 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
             description = description,
             paymentMethod = lastPaymentMethodSelected,
             printOnTerminal = isPrintOnTerminal,
-            taxes = payerCondition.takeIf { it != NO_TAX }?.toTaxes(),
+            taxes = payerCondition.takeIf { fiscalSite == FiscalSite.MLC }?.toTaxes(),
         ).apply {
             installments?.let { setInstallmentsForCreditCard(it) }
         }
@@ -234,6 +239,5 @@ class PaymentLauncherLegacyActivity : AppCompatActivity() {
         private const val ERROR_INVALID_AMOUNT = "Amount is null or empty"
         private const val MESSAGE_PAYMENT_CANCELED = "Your payment was %s"
         private const val MESSAGE_PAYMENT_SUCCESS = "Your payment reference is: %s"
-        private const val NO_TAX = "NO TAX"
     }
 }

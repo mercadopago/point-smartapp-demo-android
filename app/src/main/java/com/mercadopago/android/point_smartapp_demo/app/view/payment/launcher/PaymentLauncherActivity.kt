@@ -13,6 +13,7 @@ import com.mercadolibre.android.point_integration_sdk.nativesdk.exception.SDKExc
 import com.mercadolibre.android.point_integration_sdk.nativesdk.message.utils.doIfError
 import com.mercadolibre.android.point_integration_sdk.nativesdk.message.utils.doIfSuccess
 import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.data.PayerCondition
+import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.data.PayerEntityType
 import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.data.PaymentRequestData
 import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.data.PaymentTransactionMetadata
 import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.domain.model.PaymentResponseData
@@ -20,7 +21,6 @@ import com.mercadolibre.android.point_integration_sdk.nativesdk.payment.provider
 import com.mercadopago.android.point_smartapp_demo.app.R
 import com.mercadopago.android.point_smartapp_demo.app.util.hideKeyboard
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoCheckbox
-import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoDropdown
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoFeedback
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoFeedbackBanner
 import com.mercadopago.android.point_smartapp_demo.app.view.ui.DemoField
@@ -46,7 +46,10 @@ class PaymentLauncherActivity : AppCompatActivity() {
     private var amount by mutableStateOf("")
     private var description by mutableStateOf("")
     private var externalReference by mutableStateOf("")
-    private var payerCondition by mutableStateOf(NO_TAX)
+    private var fiscalSite by mutableStateOf<FiscalSite?>(null)
+    private var payerCondition by mutableStateOf<PayerCondition?>(null)
+    private var ticketNumber by mutableStateOf("")
+    private var payerEntityType by mutableStateOf<PayerEntityType?>(null)
     private var paymentMethods by mutableStateOf<List<PaymentMethodModel>>(emptyList())
     private var paymentMethodActionLabel by mutableStateOf("")
     private var amountError by mutableStateOf<String?>(null)
@@ -66,14 +69,13 @@ class PaymentLauncherActivity : AppCompatActivity() {
         val amountLabel = getString(R.string.point_smartapp_demo_app_lab_payment_amount)
         val descriptionLabel = getString(R.string.point_smartapp_demo_app_lab_payment_description)
         val externalReferenceLabel = getString(R.string.point_smartapp_demo_app_lab_payment_external_reference)
-        val taxLabel = getString(R.string.point_smartapp_demo_app_lab_tax)
+        val fiscalOptionsTitle = getString(R.string.point_smartapp_demo_app_fiscal_options_title)
         val automaticPrintingLabel = getString(R.string.point_smartapp_demo_app_description_is_automatic_printing)
         val sendPaymentLabel = getString(R.string.point_smartapp_demo_app_lab_send_payment_action)
         val loadPaymentMethodsLabel = getString(R.string.point_smartapp_demo_app_lab_get_payment_method_action)
         val paymentMethodTitle = "Payment method"
         val progressLabel = "Processing payment"
         paymentMethodActionLabel = loadPaymentMethodsLabel
-        val payerConditions = listOf(NO_TAX) + PayerCondition.values().map { it.name }
 
         setDemoContent {
             DemoScreen(title = title) {
@@ -97,12 +99,27 @@ class PaymentLauncherActivity : AppCompatActivity() {
                     value = externalReference,
                     onValueChange = { externalReference = it },
                 )
-                DemoDropdown(
-                    label = taxLabel,
-                    selected = payerCondition,
-                    options = payerConditions,
-                    onSelected = { payerCondition = it },
+                DemoSectionTitle(text = fiscalOptionsTitle)
+                FiscalSiteSelector(
+                    selectedSite = fiscalSite,
+                    onSiteSelected = { site ->
+                        if (fiscalSite == FiscalSite.MLU && site != FiscalSite.MLU) hideKeyboard()
+                        fiscalSite = site
+                    },
                 )
+                when (fiscalSite) {
+                    null -> Unit
+                    FiscalSite.MLC -> MlcPaymentOptions(
+                        payerCondition = payerCondition,
+                        onPayerConditionChange = { payerCondition = it },
+                    )
+                    FiscalSite.MLU -> MluPaymentOptions(
+                        ticketNumber = ticketNumber,
+                        onTicketNumberChange = { ticketNumber = it },
+                        payerEntityType = payerEntityType,
+                        onPayerEntityTypeChange = { payerEntityType = it },
+                    )
+                }
                 DemoCheckbox(
                     label = automaticPrintingLabel,
                     checked = isPrintOnTerminal,
@@ -211,7 +228,9 @@ class PaymentLauncherActivity : AppCompatActivity() {
             .setPaymentMethod(lastPaymentMethodSelected)
             .setInstallments(installments)
             .setPrintOnTerminal(isPrintOnTerminal)
-            .setTaxes(payerCondition.takeIf { it != NO_TAX }?.toTaxes())
+            .setTaxes(payerCondition.takeIf { fiscalSite == FiscalSite.MLC }?.toTaxes())
+            .setTicketNumber(ticketNumber.takeIf { fiscalSite == FiscalSite.MLU && it.isNotEmpty() })
+            .setPayerEntityType(payerEntityType.takeIf { fiscalSite == FiscalSite.MLU })
             .setPaymentTransactionMetadata(
                 externalReference?.takeIf { it.isNotEmpty() }?.let {
                     PaymentTransactionMetadata(externalReference = it)
@@ -264,7 +283,6 @@ class PaymentLauncherActivity : AppCompatActivity() {
         const val ERROR_INVALID_AMOUNT = "Amount is null or empty"
         const val MESSAGE_PAYMENT_CANCELED = "Your payment was %s"
         const val MESSAGE_PAYMENT_SUCCESS = "Your payment reference is: %s"
-        const val NO_TAX = "NO TAX"
         const val CREDIT_CARD_PAYMENT_METHOD_ID = "credit_card"
     }
 }

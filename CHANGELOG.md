@@ -1,8 +1,15 @@
 # Unreleased
 
-## Added
 - [#688] Show partial refund availability and display SDK refund codes and outcomes.
+
+# v7.4.0
+## Added
+- Update SDK to 7.4.0.
 - Add a Refund SDK tab for total and partial refunds with progress and result handling.
+
+## Changed
+- Update the demo to 7.4.0, add MLU payment support with ticket number and payer entity type, and separate Chile and Uruguay fiscal options with a site selector.
+- Hide the Refund SDK tab in the demo until its release.
 
 # v7.3.1
 ## Added
