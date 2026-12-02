@@ -1,5 +1,8 @@
 # Unreleased
 
+## Changed
+- Revert the manifest demo client ID changed in #9 to the value used by `MainApplication`.
+
 # v7.3.1
 ## Added
 - Update SDK to 7.3.1 and add the SSO demo.
