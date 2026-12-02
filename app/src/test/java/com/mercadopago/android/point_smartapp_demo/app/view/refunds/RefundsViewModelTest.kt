@@ -97,6 +97,22 @@ class RefundsViewModelTest {
         assertEquals(listOf(first), refunds.requests)
     }
 
+    @Test
+    fun sdkInternalErrorClearsLoadingAndPreservesSuppliedKey() {
+        val request = RefundRequest("123", idempotencyKey = "refund-key")
+        val error = RefundError(
+            code = GenericErrorCode.INTERNAL_ERROR,
+            message = "An unexpected error occurred.",
+            idempotencyKey = request.idempotencyKey,
+        )
+
+        viewModel.performSdkRefund(request)
+        refunds.callback.onError(error)
+
+        assertFalse(viewModel.sdkLoading.value == true)
+        assertSame(error, (viewModel.sdkResult.value as SdkRefundEvent.Error).error)
+    }
+
     private class FakeRefunds : Refunds {
         val requests = mutableListOf<RefundRequest>()
         lateinit var callback: RefundCallback
