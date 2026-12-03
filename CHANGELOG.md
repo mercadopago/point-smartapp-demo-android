@@ -1,5 +1,7 @@
 # Unreleased
 
+- [#688] Show partial refund availability and display SDK refund codes and outcomes.
+
 # v7.4.1
 ## Changed
 - Revert the manifest demo client ID changed in #9 to the value used by `MainApplication`.
