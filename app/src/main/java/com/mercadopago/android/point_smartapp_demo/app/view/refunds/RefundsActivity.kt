@@ -1,7 +1,6 @@
 package com.mercadopago.android.point_smartapp_demo.app.view.refunds
 
 import android.os.Bundle
-import android.view.WindowManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +44,6 @@ class RefundsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         setDemoContent {
             DemoScreen(title = getString(R.string.point_smartapp_demo_app_button_refunds)) {
                 if (IS_SDK_REFUND_TAB_ENABLED) {
