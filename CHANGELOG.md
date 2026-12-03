@@ -1,5 +1,9 @@
 # Unreleased
 
+# v7.4.1
+## Changed
+- Revert the manifest demo client ID changed in #9 to the value used by `MainApplication`.
+
 # v7.4.0
 ## Added
 - Update SDK to 7.4.0.
@@ -8,7 +12,6 @@
 ## Changed
 - Update the demo to 7.4.0, add MLU payment support with ticket number and payer entity type, and separate Chile and Uruguay fiscal options with a site selector.
 - Hide the Refund SDK tab in the demo until its release.
-- Revert the manifest demo client ID changed in #9 to the value used by `MainApplication`.
 
 # v7.3.1
 ## Added
