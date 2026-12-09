@@ -39,8 +39,8 @@ class RefundsViewModelTest {
 
     @Test
     fun refundEmitsProgressAndSuccessAndRestoresAvailability() {
-        val request = RefundRequest("123")
-        val response = RefundResponse(refundId = "456")
+        val request = RefundRequest(PAYMENT_ID)
+        val response = RefundResponse(refundId = REFUND_ID)
         viewModel.performSdkRefund(request)
         assertTrue(viewModel.sdkLoading.value == true)
         refunds.callback.onProgress(RefundProgressStatus.PROCESSING)
@@ -52,8 +52,8 @@ class RefundsViewModelTest {
 
     @Test
     fun unsupportedHostIsSurfacedAsError() {
-        val error = RefundError(GenericErrorCode.NOT_SUPPORTED, "not supported")
-        viewModel.performSdkRefund(RefundRequest("123"))
+        val error = RefundError(GenericErrorCode.NOT_SUPPORTED, NOT_SUPPORTED_MESSAGE)
+        viewModel.performSdkRefund(RefundRequest(PAYMENT_ID))
         refunds.callback.onError(error)
         assertFalse(viewModel.sdkLoading.value == true)
         assertSame(error, (viewModel.sdkResult.value as SdkRefundEvent.Error).error)
@@ -61,8 +61,8 @@ class RefundsViewModelTest {
 
     @Test
     fun timeoutIsSurfacedAsUnknownOutcome() {
-        val error = RefundError(RefundErrorCode.RESULT_TIMEOUT, "outcome unknown")
-        viewModel.performSdkRefund(RefundRequest("123"))
+        val error = RefundError(RefundErrorCode.RESULT_TIMEOUT, TIMEOUT_MESSAGE)
+        viewModel.performSdkRefund(RefundRequest(PAYMENT_ID))
 
         refunds.callback.onError(error)
 
@@ -74,27 +74,43 @@ class RefundsViewModelTest {
     fun hostErrorPreservesGeneratedKey() {
         val error = RefundError(
             code = RefundErrorCode.RESULT_TIMEOUT,
-            message = "outcome unknown",
+            message = TIMEOUT_MESSAGE,
             status = RefundStatus.ERROR,
-            idempotencyKey = "host-generated-key",
-            hostErrorCode = "RESULT_TIMEOUT",
+            idempotencyKey = GENERATED_KEY,
+            hostErrorCode = HOST_TIMEOUT_CODE,
         )
-        viewModel.performSdkRefund(RefundRequest("123"))
+        viewModel.performSdkRefund(RefundRequest(PAYMENT_ID))
 
         refunds.callback.onError(error)
 
         val result = (viewModel.sdkResult.value as SdkRefundEvent.Error).error
-        assertEquals("host-generated-key", result.idempotencyKey)
+        assertEquals(GENERATED_KEY, result.idempotencyKey)
         assertEquals(RefundStatus.ERROR, result.status)
         assertFalse(viewModel.sdkLoading.value == true)
     }
 
     @Test
     fun secondRefundIsIgnoredWhileFirstRequestIsProcessing() {
-        val first = RefundRequest("123")
+        val first = RefundRequest(PAYMENT_ID)
         viewModel.performSdkRefund(first)
-        viewModel.performSdkRefund(RefundRequest("456"))
+        viewModel.performSdkRefund(RefundRequest(SECOND_PAYMENT_ID))
         assertEquals(listOf(first), refunds.requests)
+    }
+
+    @Test
+    fun sdkInternalErrorClearsLoadingAndPreservesSuppliedKey() {
+        val request = RefundRequest(PAYMENT_ID, idempotencyKey = SUPPLIED_KEY)
+        val error = RefundError(
+            code = GenericErrorCode.INTERNAL_ERROR,
+            message = INTERNAL_ERROR_MESSAGE,
+            idempotencyKey = request.idempotencyKey,
+        )
+
+        viewModel.performSdkRefund(request)
+        refunds.callback.onError(error)
+
+        assertFalse(viewModel.sdkLoading.value == true)
+        assertSame(error, (viewModel.sdkResult.value as SdkRefundEvent.Error).error)
     }
 
     private class FakeRefunds : Refunds {
@@ -104,5 +120,17 @@ class RefundsViewModelTest {
             requests += request
             this.callback = callback
         }
+    }
+
+    private companion object {
+        const val PAYMENT_ID = "123"
+        const val REFUND_ID = "456"
+        const val NOT_SUPPORTED_MESSAGE = "not supported"
+        const val TIMEOUT_MESSAGE = "outcome unknown"
+        const val GENERATED_KEY = "host-generated-key"
+        const val HOST_TIMEOUT_CODE = "RESULT_TIMEOUT"
+        const val SUPPLIED_KEY = "refund-key"
+        const val INTERNAL_ERROR_MESSAGE = "An unexpected error occurred."
+        const val SECOND_PAYMENT_ID = "456"
     }
 }

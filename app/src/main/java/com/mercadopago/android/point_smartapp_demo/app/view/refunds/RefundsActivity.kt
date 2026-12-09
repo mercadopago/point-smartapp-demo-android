@@ -1,9 +1,9 @@
 package com.mercadopago.android.point_smartapp_demo.app.view.refunds
 
 import android.os.Bundle
-import android.view.WindowManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -44,7 +44,6 @@ class RefundsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         setDemoContent {
             DemoScreen(title = getString(R.string.point_smartapp_demo_app_button_refunds)) {
                 if (IS_SDK_REFUND_TAB_ENABLED) {
@@ -121,12 +120,16 @@ class RefundsActivity : AppCompatActivity() {
         )
         DemoField(
             label = getString(R.string.point_smartapp_demo_app_refund_sdk_amount),
+            placeholder = getString(R.string.point_smartapp_demo_app_refund_sdk_amount_sites),
             value = sdkAmount,
             onValueChange = { sdkAmount = it },
             keyboardType = KeyboardType.Decimal,
             enabled = !sdkLoading,
         )
-        Text(text = getString(R.string.point_smartapp_demo_app_refund_sdk_partial_sites))
+        Text(
+            text = getString(R.string.point_smartapp_demo_app_refund_sdk_partial_sites),
+            style = MaterialTheme.typography.bodySmall,
+        )
         DemoField(
             label = getString(R.string.point_smartapp_demo_app_refund_sdk_key),
             value = sdkIdempotencyKey,
@@ -178,43 +181,40 @@ class RefundsActivity : AppCompatActivity() {
 
     private fun renderSdkResponse(result: RefundResponse) {
         val unavailable = getString(R.string.point_smartapp_demo_app_payment_status_not_available)
-        sdkFeedback = DemoFeedback(
-            getString(
-                R.string.point_smartapp_demo_app_refund_sdk_result,
-                RefundStatus.APPROVED.name,
-                result.refundId ?: unavailable,
-                result.amount?.toPlainString() ?: unavailable,
-                result.idempotencyKey ?: unavailable,
-                unavailable,
-            ),
-        )
+        val message = buildString {
+            append(
+                getString(
+                    R.string.point_smartapp_demo_app_refund_sdk_result,
+                    RefundStatus.APPROVED.name,
+                    result.refundId ?: unavailable,
+                    result.idempotencyKey ?: unavailable,
+                ),
+            )
+            result.amount?.let { amount ->
+                appendLine()
+                append(getString(R.string.point_smartapp_demo_app_refund_sdk_result_amount, amount.toPlainString()))
+            }
+        }
+        sdkFeedback = DemoFeedback(message)
     }
 
     private fun renderSdkError(error: RefundError) {
-        val unavailable = getString(R.string.point_smartapp_demo_app_payment_status_not_available)
-        val hostStatus = error.status
-        val message = if (hostStatus != null) {
-            getString(
-                R.string.point_smartapp_demo_app_refund_sdk_result,
-                hostStatus.name,
-                error.refundId ?: unavailable,
-                unavailable,
-                error.idempotencyKey ?: unavailable,
-                error.hostErrorCode ?: unavailable,
-            )
-        } else {
-            when (error.code) {
-                GenericErrorCode.NOT_SUPPORTED -> getString(R.string.point_smartapp_demo_app_refund_sdk_not_supported)
-                RefundErrorCode.RESULT_TIMEOUT -> getString(R.string.point_smartapp_demo_app_refund_sdk_result_timeout)
-                else -> getString(R.string.point_smartapp_demo_app_refund_sdk_transport_error)
+        val description = when (error.code) {
+            GenericErrorCode.NOT_SUPPORTED -> getString(R.string.point_smartapp_demo_app_refund_sdk_not_supported)
+            RefundErrorCode.PARTIAL_REFUND_NOT_SUPPORTED ->
+                getString(R.string.point_smartapp_demo_app_refund_sdk_partial_not_supported)
+            RefundErrorCode.RESULT_TIMEOUT -> getString(R.string.point_smartapp_demo_app_refund_sdk_result_timeout)
+            else -> error.message
+        }
+        val message = buildString {
+            appendLine(getString(R.string.point_smartapp_demo_app_refund_sdk_error_code, error.code))
+            append(description)
+            error.idempotencyKey?.let { key ->
+                appendLine()
+                append(getString(R.string.point_smartapp_demo_app_refund_sdk_result_key, key))
             }
         }
-        val displayMessage = if (hostStatus != null && error.code == RefundErrorCode.RESULT_TIMEOUT) {
-            message + "\n" + getString(R.string.point_smartapp_demo_app_refund_sdk_result_timeout)
-        } else {
-            message
-        }
-        sdkFeedback = DemoFeedback(displayMessage, isError = true)
+        sdkFeedback = DemoFeedback(message, isError = true)
     }
 
     private fun setupObservers() {
@@ -234,6 +234,6 @@ class RefundsActivity : AppCompatActivity() {
     }
 
     private companion object {
-        const val IS_SDK_REFUND_TAB_ENABLED = false
+        const val IS_SDK_REFUND_TAB_ENABLED = true
     }
 }

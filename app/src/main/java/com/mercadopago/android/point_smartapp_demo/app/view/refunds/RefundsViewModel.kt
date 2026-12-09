@@ -32,7 +32,7 @@ class RefundsViewModel : ViewModel() {
         _sdkResult.value = null
         _sdkLoading.value = true
         val owner = WeakReference(this)
-        sdkRefundsProvider().refund(request, object : RefundCallback {
+        val callback = object : RefundCallback {
             override fun onProgress(status: RefundProgressStatus) {
                 owner.get()?._sdkResult?.postValue(SdkRefundEvent.Progress(status))
             }
@@ -50,7 +50,8 @@ class RefundsViewModel : ViewModel() {
                     viewModel._sdkResult.postValue(SdkRefundEvent.Error(error))
                 }
             }
-        })
+        }
+        sdkRefundsProvider().refund(request, callback)
     }
 
     private val _successResult = MutableLiveData<String>()
