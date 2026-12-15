@@ -148,24 +148,15 @@ class RefundsActivity : AppCompatActivity() {
 
     private fun submitSdkRefund() {
         if (sdkLoading) return
-        val input = parseSdkRefundInput(sdkPaymentId, sdkAmount, sdkIdempotencyKey)
-        when (input) {
-            SdkRefundInput.InvalidPaymentId -> {
-                sdkFeedback = DemoFeedback(getString(R.string.point_smartapp_demo_app_refund_invalid_payment_id), true)
-            }
-            SdkRefundInput.InvalidAmount -> {
-                sdkFeedback = DemoFeedback(getString(R.string.point_smartapp_demo_app_refund_sdk_invalid_amount), true)
-            }
-            SdkRefundInput.InvalidIdempotencyKey -> {
-                sdkFeedback = DemoFeedback(getString(R.string.point_smartapp_demo_app_refund_sdk_invalid_key), true)
-            }
-            is SdkRefundInput.Valid -> {
-                hideKeyboard()
-                sdkFeedback = null
-                sdkLoading = true
-                viewModel.performSdkRefund(input.request)
-            }
+        val request = parseSdkRefundInput(sdkPaymentId, sdkAmount, sdkIdempotencyKey)
+        if (request == null) {
+            sdkFeedback = DemoFeedback(getString(R.string.point_smartapp_demo_app_refund_sdk_invalid_amount), true)
+            return
         }
+        hideKeyboard()
+        sdkFeedback = null
+        sdkLoading = true
+        viewModel.performSdkRefund(request)
     }
 
     private fun renderSdkEvent(event: SdkRefundEvent) {

@@ -1,5 +1,6 @@
 # Unreleased
 
+- [#1115](https://github.com/melisource/fury_isp-integrations-tools-android/issues/1115) Normalize refund form inputs, display refund messages in English, and show MLA partial refund availability.
 - [#688] Show partial refund availability and display SDK refund codes and outcomes.
 
 # v7.4.1
